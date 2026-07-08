@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدية لأستاذي الغالي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            overflow-x: hidden;
+        }
+
+        /* الخلفية المتحركة للموقع */
+        .bg-bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .bg-bubbles li {
+            position: absolute;
+            list-style: none;
+            display: block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(74, 144, 226, 0.1);
+            bottom: -160px;
+            animation: bubble 20s infinite linear;
+            border-radius: 50%;
+        }
+        .bg-bubbles li:nth-child(1) { left: 10%; width: 80px; height: 80px; animation-delay: 0s; }
+        .bg-bubbles li:nth-child(2) { left: 20%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 17s; }
+        .bg-bubbles li:nth-child(3) { left: 25%; animation-delay: 4s; }
+        .bg-bubbles li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-duration: 22s; }
+        .bg-bubbles li:nth-child(5) { left: 70%; }
+        .bg-bubbles li:nth-child(6) { left: 80%; width: 120px; height: 120px; animation-delay: 3s; }
+
+        @keyframes bubble {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; border-radius: 50%; }
+        }
+
+        /* الشاشة الافتتاحية */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f31010 0%, #dcfd64 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s;
+            color: white;
+            text-align: center;
+        }
+
+        .gift-container {
+            cursor: pointer;
+            margin-bottom: 30px;
+            position: relative;
+            transform: scale(1);
+            transition: transform 0.3s ease;
+        }
+        .gift-container:hover {
+            transform: scale(1.1);
+        }
+
+        /* رسم صندوق الهدية بحركات بسيطة ولطيفة */
+        .gift-box {
+            width: 120px;
+            height: 100px;
+            background: #d85151;
+            border-radius: 0 0 10px 10px;
+            position: relative;
+            animation: bounce 2s infinite;
+        }
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            width: 130px;
+            height: 30px;
+            background: #ff6b81;
+            top: -30px;
+            left: -5px;
+            border-radius: 5px;
+        }
+        /* شريط الهدية */
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 130px;
+            background: #eccc68;
+            left: 50px;
+            top: -30px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .splash-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .splash-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        /* المحتوى الرئيسي */
+        #main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease, transform 1s ease;
+            display: none;
+        }
+
+        /* البطاقات الأنيقة للموقع */
+        .card {
+            background: rgb(249, 255, 158);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(196, 126, 141, 0.8);
+        }
+
+        /* رسالة الشكر */
+        .thank-you-card {
+            border-right: 6px solid #4a90e2;
+        }
+        .thank-you-card h1 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .thank-you-card p {
+            color: #5a6c7d;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* تنسيق الجدول البسيط () */
+        .table-title {
+            color: #2c3e50;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: #ffffff;
+        }
+
+        .student-table th {
+            background-color: #3b82f6;
+            color: white;
+            padding: 12px;
+            font-weight: 600;
+            text-align: center;
+            border: 1px solid #cbd5e1;
+        }
+
+        .student-table td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            background-color: #ffffff;
+        }
+
+        .student-table tr:hover td {
+            background-color: #f1f5f9;
+        }
+
+        .table-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #cbd5e1;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* القسم الفكاهي */
+        .funny-card {
+            border-right: 6px solid #10b981;
+        }
+        .funny-card h2 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .dialogue-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .line {
+            display: flex;
+            flex-direction: column;
+            padding: 10px 15px;
+            border-radius: 12px;
+            max-width: 85%;
+        }
+        .line.teacher {
+            background-color: #f0fdf4;
+            border-right: 4px solid #10b981;
+            align-self: flex-start;
+        }
+        .line.me {
+            background-color: #eff6ff;
+            border-right: 4px solid #3b82f6;
+            align-self: flex-end;
+        }
+        .speaker {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 3px;
+        }
+        .speaker.t-color { color: #15803d; }
+        .speaker.m-color { color: #1d4ed8; }
+        
+        .text {
+            font-size: 1rem;
+            color: #334155;
+        }
+
+        /* الرسالة النهائية */
+        .footer-message {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        .footer-message p {
+            color: #64748b;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        /* تأثيرات الإخفاء والإظهار */
+        .fade-out {
+            opacity: 0 !important;
+            visibility: hidden !important;
+        }
+        .fade-in {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <ul class="bg-bubbles">
+        <li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <div id="splash-screen">
+        <div class="gift-container" onclick="openGift()">
+            <div class="gift-box"></div>
+        </div>
+        <h1 class="splash-title">هدية بسيطة لمعلمي</h1>
+        <p class="splash-subtitle">اضغط لفتح الهدية</p>
+    </div>
+
+    <div id="main-content">
+        
+        <div class="card thank-you-card">
+            <h1>أستاذي العزيز والمشرف الفاضل،</h1>
+            <p>
+              
+
+عندما سألتني عن الجداول في HTML، لم أستطع الإجابة، وشعرت بالحرج لأنني كنت ما أزال في بداية طريقي نحو التعلم. لكن ذلك الموقف لم يُحبطني، بل كان دافعًا قويًا لأجتهد أكثر. عدت إلى المنزل، وبدأت أتعلم وأطبق حتى تمكنت من تصميم هذا الجدول البسيط، الذي يمثل بالنسبة لي أول خطوة حقيقية نحو التطور.
+
+أشكرك لأن أسئلتك لم تكن مجرد اختبار، بل كانت سببًا في أن أراجع نفسي وأدرك أن النجاح يبدأ بالاعتراف بما لا نعرفه، ثم السعي لتعلمه.
+
+وأعدك بأنني سأواصل التعلم والاجتهاد، وسأعمل على تطوير مهاراتي في البرمجة يومًا بعد يوم. وأتمنى، بإذن الله، أن أعود في العام المقبل لإعادة فترة التدريب وأنا أكثر علمًا وخبرة وثقة، حتى أكون عند حسن ظنك، وتكون إجابتي عن أسئلتك مختلفة.
+
+جزاك الله خيرًا على صبرك وتوجيهك، وبارك الله في علمك وعملك، وجعل كل ما تقدمه لطلابك في ميزان حسناتك. شكرًا لك على كل نصيحة كانت سببًا في أن أخطو خطوة جديدة نحو مستقبلي.
+**ملاحظة أخيرة يا أستاذ:** 
+
+أرجو فقط أن تراعي أنني ما زلت مبتدئًا، فلا تُكثر عليَّ من الأسئلة الصعبة دفعةً واحدة، وإلا قد أعود إلى إجابتي الشهيرة: **"لا أعلم!"** 
+
+لكن أعدك أنني في كل مرة أعجز فيها عن الإجابة، سأعتبرها واجبًا منزليًا، وأعود في المرة القادمة بإجابة أفضل، بإذن الله.
+
+            </p>
+        </div>
+
+        <div class="card">
+            <h2 class="table-title">جدول التدريب العملي الخاص بنا:</h2>
+            
+            <table class="student-table">
+                <thead>
+                    <tr>
+                        <th>الصورة</th>
+                        <th>الاسم</th>
+                        <th>المهمة</th>
+                        <th>ملاحظات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><img <img src="images/person2.jfif" alt="الأستاذ" class="table-img"></td>
+                        <td>الأستاذ الفاضل</td>
+                        <td>الإشراف والتعليم والتحفيز المستمر</td>
+                        <td>صاحب الفضل في تعلمي للجداول اليوم!</td>
+                    </tr>
+                    <tr>
+                        <td><img <img src="images/person4.jfif" alt="أنا" class="table-img"></td>
+                        <td>الطالب المتدرب</td>
+                        <td>التعلم، المحاولة، وتصميم هذا الجدول البسيط</td>
+                        <td>ممتن جداً لكل نصيحة وتوجيه</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card funny-card">
+            <h2>ARA 3LIHA XI BRAD </h2>
+            <p style="text-align:center; font-size:60px; font-weight:bold;">
+    Dima widad
+</p>
+<div style="text-align:center;">
+    <img src="images/widad.jfif"
+         alt="Widad"
+         style="width:350px;
+                height:350px;
+                object-fit:cover;
+                border-radius:15px;">
+</div>
+        </div>
+
+        <div class="footer-message">
+            <p>
+                "شكراً أستاذي الكريم. <br>
+                ربما لم يكن هذا أفضل جدول في العالم، لكنه أفضل جدول استطعت إنجازه بعد أن حفزتني على التعلم. <br>
+                وأعدك أن أواصل تطوير نفسي."
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        function openGift() {
+            const splash = document.getElementById('splash-screen');
+            const mainContent = document.getElementById('main-content');
+            
+            // إخفاء الشاشة الافتتاحية بنعومة
+            splash.classList.add('fade-out');
+            
+            // إظهار المحتوى الرئيسي بعد اختفاء الشاشة الافتتاحية
+            setTimeout(() => {
+                splash.style.display = 'none';
+                mainContent.classList.add('fade-in');
+            }, 800);
+        }
+    </script>
+</body>
+</html>
